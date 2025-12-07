@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Rhythm Tiles - Tunnel Rush</title>
+    <meta name="description"
+        content="A fast-paced rhythm game where you tap tiles as they rush towards you through a neon tunnel">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <!-- Coin Display -->
+            <div id="coin-display" class="coin-display">
+                <span class="coin-icon">🪙</span>
+                <span id="coin-amount">0</span>
+            </div>
+
+            <!-- Sound Toggle -->
+            <button id="sound-toggle" class="sound-toggle" title="Toggle Sound">
+                <span id="sound-icon">🔊</span>
+            </button>
+
+            <div class="title-container">
+                <h1 class="game-title">TUNNEL</h1>
+                <h2 class="game-subtitle">TILES</h2>
+            </div>
+            <div class="start-content">
+                <p class="instructions">Tap the tiles as they reach the curve</p>
+                <button id="start-btn" class="glow-button">
+                    <span>START GAME</span>
+                </button>
+                <div class="difficulty-selector">
+                    <label>Difficulty:</label>
+                    <div class="difficulty-buttons">
+                        <button class="diff-btn active" data-speed="1">Easy</button>
+                        <button class="diff-btn" data-speed="1.5">Medium</button>
+                        <button class="diff-btn" data-speed="2">Hard</button>
+                    </div>
+                </div>
+
+                <!-- Collection Button -->
+                <div class="collection-preview">
+                    <button id="collection-btn" class="collection-btn">
+                        <span class="collection-icon">�</span>
+                        <span class="collection-text">Collection</span>
+                    </button>
+                    <div class="current-selections">
+                        <span id="current-instrument" class="current-item" title="Current Instrument">�</span>
+                        <span id="current-theme" class="current-item" title="Current Theme">🌈</span>
+                    </div>
+                </div>
+
+                <div class="high-scores">
+                    <h3 class="high-scores-title">HIGH SCORES</h3>
+                    <div class="high-scores-grid">
+                        <div class="high-score-item">
+                            <span class="hs-difficulty">Easy</span>
+                            <span id="hs-easy" class="hs-value">0</span>
+                        </div>
+                        <div class="high-score-item">
+                            <span class="hs-difficulty">Medium</span>
+                            <span id="hs-medium" class="hs-value">0</span>
+                        </div>
+                        <div class="high-score-item">
+                            <span class="hs-difficulty">Hard</span>
+                            <span id="hs-hard" class="hs-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collection Modal -->
+        <div id="collection-modal" class="screen overlay">
+            <div class="collection-content">
+                <button id="close-collection-btn" class="close-btn">✕</button>
+                <h2 class="modal-title">📦 COLLECTION</h2>
+
+                <!-- Tabs -->
+                <div class="collection-tabs">
+                    <button class="tab-btn active" data-tab="instruments">🎹 Instruments</button>
+                    <button class="tab-btn" data-tab="themes">🎨 Themes</button>
+                </div>
+
+                <!-- Instruments Tab -->
+                <div id="instruments-tab" class="tab-content active">
+                    <div class="collection-grid" id="instrument-buttons">
+                        <button class="collect-item active" data-instrument="piano" data-cost="0">
+                            <span class="item-icon">🎹</span>
+                            <span class="item-name">Piano</span>
+                            <span class="item-status">Equipped</span>
+                        </button>
+                        <button class="collect-item locked" data-instrument="synth" data-cost="500">
+                            <span class="item-icon">🎛️</span>
+                            <span class="item-name">Synth</span>
+                            <span class="item-lock">🔒 500</span>
+                        </button>
+                        <button class="collect-item locked" data-instrument="bells" data-cost="750">
+                            <span class="item-icon">🔔</span>
+                            <span class="item-name">Bells</span>
+                            <span class="item-lock">🔒 750</span>
+                        </button>
+                        <button class="collect-item locked" data-instrument="organ" data-cost="1000">
+                            <span class="item-icon">🎵</span>
+                            <span class="item-name">Organ</span>
+                            <span class="item-lock">🔒 1K</span>
+                        </button>
+                        <button class="collect-item locked" data-instrument="guitar" data-cost="1500">
+                            <span class="item-icon">🎸</span>
+                            <span class="item-name">Guitar</span>
+                            <span class="item-lock">🔒 1.5K</span>
+                        </button>
+                        <button class="collect-item locked" data-instrument="harp" data-cost="2000">
+                            <span class="item-icon">🪕</span>
+                            <span class="item-name">Harp</span>
+                            <span class="item-lock">🔒 2K</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Themes Tab -->
+                <div id="themes-tab" class="tab-content">
+                    <div class="collection-grid" id="theme-buttons">
+                        <button class="collect-item active" data-theme="neon" data-cost="0">
+                            <div class="theme-preview neon-preview"></div>
+                            <span class="item-name">Neon</span>
+                            <span class="item-status">Equipped</span>
+                        </button>
+                        <button class="collect-item locked" data-theme="ocean" data-cost="300">
+                            <div class="theme-preview ocean-preview"></div>
+                            <span class="item-name">Ocean</span>
+                            <span class="item-lock">🔒 300</span>
+                        </button>
+                        <button class="collect-item locked" data-theme="sunset" data-cost="500">
+                            <div class="theme-preview sunset-preview"></div>
+                            <span class="item-name">Sunset</span>
+                            <span class="item-lock">🔒 500</span>
+                        </button>
+                        <button class="collect-item locked" data-theme="forest" data-cost="750">
+                            <div class="theme-preview forest-preview"></div>
+                            <span class="item-name">Forest</span>
+                            <span class="item-lock">🔒 750</span>
+                        </button>
+                        <button class="collect-item locked" data-theme="pastel" data-cost="1000">
+                            <div class="theme-preview pastel-preview"></div>
+                            <span class="item-name">Pastel</span>
+                            <span class="item-lock">🔒 1K</span>
+                        </button>
+                        <button class="collect-item locked" data-theme="mono" data-cost="1500">
+                            <div class="theme-preview mono-preview"></div>
+                            <span class="item-name">Mono</span>
+                            <span class="item-lock">🔒 1.5K</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="collection-coins">
+                    <span class="coin-icon">🪙</span>
+                    <span id="collection-coin-amount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coin Shop Modal -->
+        <div id="coin-shop" class="screen overlay">
+            <div class="modal-content">
+                <h2 class="modal-title">🪙 COIN SHOP</h2>
+                <p class="modal-subtitle">Your Coins: <span id="shop-coin-amount">0</span></p>
+                <div class="shop-options">
+                    <button id="watch-ad-btn" class="shop-btn">
+                        <span class="shop-btn-icon">📺</span>
+                        <span class="shop-btn-text">Watch Ad</span>
+                        <span class="shop-btn-reward">+50 🪙</span>
+                    </button>
+                    <button id="watch-ad-btn-2" class="shop-btn">
+                        <span class="shop-btn-icon">🎬</span>
+                        <span class="shop-btn-text">Watch Long Ad</span>
+                        <span class="shop-btn-reward">+150 🪙</span>
+                    </button>
+                </div>
+                <button id="close-shop-btn" class="glow-button secondary"><span>CLOSE</span></button>
+            </div>
+        </div>
+
+        <!-- Continue Screen (shown when losing) -->
+        <div id="continue-screen" class="screen overlay">
+            <div class="modal-content">
+                <h2 class="modal-title">💀 OUT OF LIVES!</h2>
+                <p class="continue-score">Current Score: <span id="continue-score">0</span></p>
+                <p class="modal-subtitle">Continue playing?</p>
+                <div class="continue-options">
+                    <button id="continue-coins-btn" class="continue-btn coins">
+                        <span class="continue-cost">100 🪙</span>
+                        <span class="continue-text">Continue</span>
+                    </button>
+                    <button id="continue-ad-btn" class="continue-btn ad">
+                        <span class="continue-cost">📺 Free</span>
+                        <span class="continue-text">Watch Ad</span>
+                    </button>
+                </div>
+                <button id="end-game-btn" class="glow-button secondary"><span>END GAME</span></button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div id="score-display">
+                <div class="score-label">SCORE</div>
+                <div id="score">0</div>
+            </div>
+            <div id="combo-display">
+                <div class="combo-label">COMBO</div>
+                <div id="combo">0</div>
+            </div>
+            <div id="multiplier-display">x1</div>
+
+            <!-- Lives Display -->
+            <div id="lives-display">
+                <span class="heart active" data-life="1">❤️</span>
+                <span class="heart active" data-life="2">❤️</span>
+                <span class="heart active" data-life="3">❤️</span>
+                <span class="heart active" data-life="4">❤️</span>
+                <span class="heart active" data-life="5">❤️</span>
+            </div>
+
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Hit Zone Indicators -->
+            <div id="hit-zone">
+                <div class="lane-indicator" data-lane="0"></div>
+                <div class="lane-indicator" data-lane="1"></div>
+                <div class="lane-indicator" data-lane="2"></div>
+                <div class="lane-indicator" data-lane="3"></div>
+                <div class="lane-indicator" data-lane="4"></div>
+                <div class="lane-indicator" data-lane="5"></div>
+            </div>
+
+            <!-- Touch Areas -->
+            <div id="touch-zones">
+                <div class="touch-zone" data-lane="0"><span>1</span></div>
+                <div class="touch-zone" data-lane="1"><span>2</span></div>
+                <div class="touch-zone" data-lane="2"><span>3</span></div>
+                <div class="touch-zone" data-lane="3"><span>4</span></div>
+                <div class="touch-zone" data-lane="4"><span>5</span></div>
+                <div class="touch-zone" data-lane="5"><span>6</span></div>
+            </div>
+
+            <!-- Feedback Effects -->
+            <div id="feedback-container"></div>
+
+            <!-- Pause Button -->
+            <button id="pause-btn">❚❚</button>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="pause-content">
+                <h2>PAUSED</h2>
+                <button id="resume-btn" class="glow-button"><span>RESUME</span></button>
+                <button id="restart-btn" class="glow-button secondary"><span>RESTART</span></button>
+                <button id="quit-btn" class="glow-button secondary"><span>QUIT</span></button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h2 class="gameover-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="stat-label">Final Score</span>
+                        <span id="final-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Max Combo</span>
+                        <span id="max-combo" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Accuracy</span>
+                        <span id="accuracy" class="stat-value">0%</span>
+                    </div>
+                    <div class="stat coins-earned">
+                        <span class="stat-label">Coins Earned</span>
+                        <span id="coins-earned" class="stat-value">+0 🪙</span>
+                    </div>
+                </div>
+                <div class="gameover-buttons">
+                    <button id="retry-btn" class="glow-button"><span>PLAY AGAIN</span></button>
+                    <button id="menu-btn" class="glow-button secondary"><span>MAIN MENU</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
